@@ -25,7 +25,7 @@ Ejecutá estos comandos por separado:
 java -version
 javac -version
 
-Los dos deben indicar versión 21. JDK incluye Java y el compilador javac.
+Los dos deben indicar versión 25. JDK incluye Java y el compilador javac.
 Si no encuentra los comandos, falta instalar o configurar el JDK.
 La extensión de Java de VS Code no reemplaza esta comprobación.
 Después de cambiar la configuración, cerrá la terminal y abrí una nueva.
@@ -104,7 +104,7 @@ el mismo procedimiento y leer los mensajes.
 
 SI ALGO FALLA
 - No encuentra pom.xml: estás en la carpeta equivocada.
-- Java no encontrado: revisar JDK 21 y PATH/JAVA_HOME.
+- Java no encontrado: revisar JDK 25 y PATH/JAVA_HOME.
 - Permission denied con mvnw en Mac/Linux: ejecutar chmod +x mvnw.
 - No descarga dependencias: revisar conexión a internet y el error de Maven.
 - Port 8080 was already in use: otra aplicación usa ese puerto.

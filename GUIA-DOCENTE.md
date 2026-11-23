@@ -2,7 +2,7 @@
 
 Presentación sugerida: “Este es el trabajo integrador que comenzamos en esta clase, continuamos en la siguiente y después exponemos. Retoma Java, estructura de proyectos, HTTP, Git y GitHub. Cada grupo agregará stock y deberá demostrar y explicar cómo viaja ese dato. Los contenidos trabajados forman parte del examen”.
 
-Trabajar por etapas del README, sin corte obligatorio entre días. Antes de la clase, probar la descarga y ejecución con la red del aula. La primera descarga puede llevar tiempo. El proyecto usa JDK 21 y Spring Boot 4.1.1, versión entregada por Spring Initializr al prepararlo.
+Trabajar por etapas del README, sin corte obligatorio entre días. Antes de la clase, probar la descarga y ejecución con la red del aula. La primera descarga puede llevar tiempo. El proyecto usa JDK 25 y Spring Boot 4.1.1, versión entregada por Spring Initializr al prepararlo.
 
 Primera demostración: GET → POST correcto → GET → POST inválido. Pedir que predigan cada resultado antes de ejecutar. Después recorrer Application, modelo y controller. Presentar pom.xml como un archivo para investigar con preguntas concretas, no como conocimiento previo supuesto.
 
