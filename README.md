@@ -3,7 +3,7 @@
 Este trabajo evaluado comienza en una clase, continúa en la siguiente y finaliza con una exposición en grupos de 2 o 3 integrantes. Avancen por etapas: no es obligatorio terminar una etapa en un día determinado. Los contenidos forman parte de la preparación para el examen.
 
 ## Objetivo
-Ejecutar una aplicación, comprender cómo viajan los datos entre una página y Java, modificarla y explicar el resultado. El proyecto base ya funciona. La modificación evaluada NO está resuelta.
+Ejecutar una aplicación, comprender cómo viajan los datos entre una página y Java, modificarla y explicar el resultado. El proyecto base ya funciona; esta copia incorpora la modificación de stock para que el grupo pueda revisarla, probarla y explicarla.
 
 ## Si tienen dudas
 Consulten a la docente. También pueden usar documentación o un chat como apoyo, pero deben probar lo que les sugiera y poder explicarlo con sus palabras. Si algo falla, muestren qué estaban haciendo y el mensaje que apareció.
@@ -12,7 +12,7 @@ Consulten a la docente. También pueden usar documentación o un chat como apoyo
 1. Abran el proyecto en VS Code.
 2. Sigan `COMO-EJECUTAR.txt` para iniciarlo.
 3. Abran la página y prueben Consultar productos y Enviar producto.
-4. Después continúen con la lectura del código y la modificación solicitada.
+4. Después continúen con la lectura del código y revisen cómo se integró stock.
 
 ## 1. Obtener el proyecto con Git
 Repositorio de la actividad: https://github.com/Silmorato/laboratorio-ii-productos
@@ -31,14 +31,14 @@ Git registra versiones localmente. GitHub aloja repositorios y permite compartir
 ## 2. Preparar y ejecutar
 
 Si necesitás los pasos desde cero, abrí [COMO-EJECUTAR.txt](COMO-EJECUTAR.txt): incluye comandos, mensajes esperados y cómo detener y reiniciar.
-Necesitan **JDK 21**, Git, VS Code y la extensión **Extension Pack for Java**. JDK incluye las herramientas para compilar y ejecutar Java. Comprueben en una terminal nueva:
+Necesitan **JDK 25**, Git, VS Code y la extensión **Extension Pack for Java**. JDK incluye las herramientas para compilar y ejecutar Java. Comprueben en una terminal nueva:
 
 ```sh
 java -version
 javac -version
 ```
 
-Ambos deben indicar versión 21. Si no aparecen, revisen la instalación o la configuración de PATH/JAVA_HOME con la docente. Tener una extensión no garantiza que el JDK del proyecto esté configurado.
+Ambos deben indicar versión 25. Si no aparecen, revisen la instalación o la configuración de PATH/JAVA_HOME con la docente. Tener una extensión no garantiza que el JDK del proyecto esté configurado.
 
 Desde la carpeta que contiene `pom.xml`:
 
@@ -90,7 +90,7 @@ El navegador ejecuta HTML/JavaScript; Java corre en el servidor. Spring Boot ini
 
 ## 5. Probar y seguir el recorrido
 1. Pulsen **Consultar productos**: `GET /api/productos`, respuesta `200` y una lista JSON. Este GET no lleva cuerpo.
-2. Agreguen un producto con nombre y precio positivo: `POST /api/productos`, cuerpo JSON y respuesta `201` con el producto creado. El servidor asigna el ID.
+2. Agreguen un producto con nombre, precio positivo y stock entero no negativo: `POST /api/productos`, cuerpo JSON y respuesta `201` con el producto creado. El servidor asigna el ID.
 3. Vuelvan a consultar con GET para comprobar que se guardó.
 4. Envíen nombre vacío: respuesta `400` y explicación del error.
 5. Envíen precio cero o negativo: respuesta `400`; el producto no debe agregarse.
@@ -99,7 +99,7 @@ El navegador ejecuta HTML/JavaScript; Java corre en el servidor. Spring Boot ini
 JSON es un formato de texto para intercambiar datos; no es una base de datos. Un POST envía, por ejemplo:
 
 ```json
-{"nombre": "Carpeta", "precio": 1500}
+{"nombre": "Carpeta", "precio": 1500, "stock": 5}
 ```
 
 El encabezado `Content-Type: application/json` indica el formato del cuerpo. `JSON.stringify` crea ese texto en el navegador; `@RequestBody` permite que Spring lo convierta en un `Producto`. El controller construye una respuesta y Spring serializa los datos a JSON. El navegador recibe la respuesta y actualiza la pantalla.
@@ -108,7 +108,7 @@ Abran las herramientas de desarrollador del navegador → **Red/Network**, ejecu
 
 **Para explicar:** ¿qué diferencia hay entre el objeto Java, el texto JSON y el objeto JavaScript? ¿Qué método atiende cada petición? ¿Por qué un POST puede devolver 201 o 400?
 
-## Lectura guiada antes de modificar
+## Lectura guiada del código y la modificación
 No se espera que ya conozcan todas las instrucciones. Lean, ejecuten, consulten fuentes y expliquen con sus palabras:
 
 1. ¿Qué inicia `SpringApplication.run(...)`? ¿Por qué debe seguir ejecutándose para que funcione la página?
@@ -127,14 +127,13 @@ Ayuda: `ResponseEntity<?>` permite que la respuesta contenga un producto o un me
 **Comprobación:** cada integrante puede señalar dónde entra una petición, dónde se validan los datos y dónde se arma la respuesta. No se pide escribir tests automatizados: realicen las pruebas manuales del tutorial.
 
 ## 6. Modificación obligatoria del grupo: agregar stock
-Agreguen el dato **stock**, que representa la cantidad disponible. Debe ser un número entero mayor o igual que cero y ser obligatorio. No se acepta resolverlo solamente en la pantalla.
+El dato **stock**, que representa la cantidad disponible, ya está integrado en esta copia como ejemplo completo. Debe ser un número entero mayor o igual que cero y obligatorio; la validación se realiza en el servidor, no solamente en la pantalla.
 
-- Incorporen el dato al modelo Java y a los productos iniciales.
-- Agreguen el campo al formulario.
-- Inclúyanlo en el JSON del POST desde JavaScript.
-- Valídenlo en el backend: ausente o negativo debe devolver 400.
-- Muestren el stock en la tabla y en las respuestas GET/POST.
-- Conserven el funcionamiento del nombre y el precio.
+- El modelo Java y los productos iniciales incluyen stock.
+- El formulario envía el stock en el JSON del POST.
+- El backend rechaza stock ausente, negativo o no entero con 400.
+- La tabla y las respuestas GET/POST muestran stock.
+- El nombre y el precio conservan sus validaciones y funcionamiento.
 
 Pistas: sigan el recorrido del campo `precio`; investiguen la diferencia entre `int` e `Integer` para detectar un dato ausente. Anoten las decisiones que tomen y verifiquen los casos.
 
